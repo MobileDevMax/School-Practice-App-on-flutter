@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(SchoolPracticeApp());
+
+class SchoolPracticeApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'School Practice App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: SubjectsPage(),
+    );
+  }
+}
+
+class SubjectsPage extends StatelessWidget {
+  final List<Map<String, String>> subjects = [
+    {'name': 'Mathematics', 'description': 'Practice algebra, geometry, and calculus.'},
+    {'name': 'Science', 'description': 'Learn physics, chemistry, and biology topics.'},
+    {'name': 'English', 'description': 'Improve grammar, vocabulary, and writing skills.'},
+    {'name': 'History', 'description': 'Study world history and important events.'},
+    {'name': 'Geography', 'description': 'Explore countries, capitals, and physical geography.'},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Practice Your Subjects'),
+      ),
+      body: ListView.builder(
+        itemCount: subjects.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(subjects[index]['name']!),
+            trailing: Icon(Icons.arrow_forward),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SubjectDetailPage(
+                    subjectName: subjects[index]['name']!,
+                    description: subjects[index]['description']!,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class SubjectDetailPage extends StatelessWidget {
+  final String subjectName;
+  final String description;
+
+  SubjectDetailPage({required this.subjectName, required this.description});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(subjectName),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Learn and practice $subjectName',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 16),
+            Text(
+              description,
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () {
+              },
+              child: Text('Start Practicing'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
